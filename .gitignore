@@ -1,0 +1,8 @@
+myenv/
+__pycache__/
+logs/
+vector_db/*.index
+vector_db/*.npy
+vector_db/*.json
+data/raw_data/
+data/query/

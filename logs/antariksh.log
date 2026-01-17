@@ -1,0 +1,78 @@
+2026-01-17 12:44:19,867 - ANTARIKSH - INFO - Using device: cpu
+2026-01-17 12:44:20,516 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-17 12:44:20,530 - ANTARIKSH - INFO - Auto-tuning: Setting IVF regions to 474
+2026-01-17 12:44:20,530 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-17 12:44:20,530 - ANTARIKSH - INFO - Creating FAISS IVF index | regions=474
+2026-01-17 12:44:20,530 - ANTARIKSH - INFO - Indexing galaxies from: data/raw_data
+2026-01-17 12:44:20,561 - ANTARIKSH - INFO - Feature extraction from the Images initiated...
+2026-01-17 13:18:17,268 - ANTARIKSH - INFO - Feature extraction from the Images is successful !
+2026-01-17 13:18:17,308 - ANTARIKSH - INFO - Training IVF quantizer...
+2026-01-17 13:18:17,792 - ANTARIKSH - INFO - IVF Training Complete
+2026-01-17 13:18:18,120 - ANTARIKSH - INFO - Indexed 14060 galaxies | Total: 14060
+2026-01-17 13:18:18,404 - ANTARIKSH - INFO - Antariksh Galaxy Archive built successfully.
+2026-01-17 13:20:37,857 - ANTARIKSH - INFO - Using device: cpu
+2026-01-17 13:20:38,643 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-17 13:20:38,643 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-17 13:23:15,302 - ANTARIKSH - INFO - Using device: cpu
+2026-01-17 13:23:15,947 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-17 13:23:15,949 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 00:33:56,994 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 00:33:57,805 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 00:33:57,871 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 00:56:31,924 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 00:56:32,567 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 00:56:32,589 - ANTARIKSH - INFO - Auto-tuning: Setting IVF regions to 474
+2026-01-18 00:56:32,665 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 00:56:32,665 - ANTARIKSH - INFO - Creating FAISS IVF index | regions=474
+2026-01-18 00:56:32,667 - ANTARIKSH - INFO - Indexing galaxies from: data/raw_data
+2026-01-18 00:56:32,701 - ANTARIKSH - INFO - Feature extraction from the Images initiated...
+2026-01-18 01:33:17,888 - ANTARIKSH - INFO - Feature extraction from the Images is successful !
+2026-01-18 01:33:17,931 - ANTARIKSH - INFO - Training IVF quantizer...
+2026-01-18 01:33:18,496 - ANTARIKSH - INFO - IVF Training Complete
+2026-01-18 01:33:18,697 - ANTARIKSH - INFO - Indexed 14060 galaxies | Total: 14060
+2026-01-18 01:33:18,957 - ANTARIKSH - INFO - Antariksh Galaxy Archive built successfully.
+2026-01-18 01:43:16,240 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 01:43:17,197 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 01:43:17,358 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:22:25,132 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:22:25,811 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:22:25,877 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:34:17,153 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:34:17,861 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:34:17,960 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:35:01,473 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:35:02,139 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:35:02,192 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:36:22,125 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:36:22,771 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:36:22,848 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:36:22,887 - ANTARIKSH - ERROR - Failed to process query image data/query/1029.jpg: [Errno 2] No such file or directory: 'data/query/1029.jpg'
+2026-01-18 02:36:40,986 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:36:41,623 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:36:41,688 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:36:41,738 - ANTARIKSH - ERROR - Failed to process query image data/query/1029.jpg: [Errno 2] No such file or directory: 'data/query/1029.jpg'
+2026-01-18 02:37:15,513 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:37:16,146 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:37:16,207 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:45:22,236 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:45:22,952 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:45:23,029 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 02:45:29,981 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 02:45:30,659 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 02:45:30,742 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 03:10:57,845 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 03:10:58,607 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 03:10:58,619 - ANTARIKSH - INFO - Auto-tuning: Setting IVF regions to 474
+2026-01-18 03:10:58,700 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768
+2026-01-18 03:10:58,700 - ANTARIKSH - INFO - Creating FAISS IVF index | regions=474
+2026-01-18 03:10:58,702 - ANTARIKSH - INFO - Indexing galaxies from: data/raw_data
+2026-01-18 03:10:58,735 - ANTARIKSH - INFO - Feature extraction from the Images initiated...
+2026-01-18 03:36:24,532 - ANTARIKSH - INFO - Feature extraction from the Images is successful !
+2026-01-18 03:36:24,623 - ANTARIKSH - INFO - Training IVF quantizer...
+2026-01-18 03:36:24,962 - ANTARIKSH - INFO - IVF Training Complete
+2026-01-18 03:36:25,076 - ANTARIKSH - INFO - Indexed 14060 galaxies | Total: 14060
+2026-01-18 03:36:25,226 - ANTARIKSH - INFO - Antariksh Galaxy Archive built successfully.
+2026-01-18 03:36:27,441 - ANTARIKSH - INFO - Global anomaly engine complete | Spotlight galaxies: 50
+2026-01-18 03:44:36,512 - ANTARIKSH - INFO - Using device: cpu
+2026-01-18 03:44:37,171 - ANTARIKSH - INFO - ViT feature extractor initialized
+2026-01-18 03:44:37,246 - ANTARIKSH - INFO - Initializing CBIR engine | dim=768

@@ -1,0 +1,7 @@
+torch
+torchvision
+faiss-cpu
+numpy
+pillow
+tqdm
+scikit-learn

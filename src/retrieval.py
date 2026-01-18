@@ -8,6 +8,8 @@ from datetime import datetime
 from utils.logger import logger
 from src.processor import FeatureExtractor, LoadData
 from src.galaxy_catalog import GalaxyCatalog
+from src.cloud.s3_manager import S3Manager
+from pathlib import Path
 
 
 class Retriever:
@@ -21,6 +23,9 @@ class Retriever:
         self.feature_extractor = feature_extractor or FeatureExtractor()
         self.catalog = GalaxyCatalog()
         self.feature_dim = self.feature_extractor.feature_dim
+        self.s3 = S3Manager(bucket_name="antariksh-galaxies-standard")
+        self.cache_dir = Path("cache/s3_images")
+
         self.n_regions = n_regions
         self.nprobe = nprobe
         self.metadata = {}
@@ -43,58 +48,62 @@ class Retriever:
             self.index = faiss.IndexIDMap(ivf)
             faiss.extract_index_ivf(self.index).nprobe = self.nprobe
 
-    def index_images(self, image_dir: str, batch_size: int, num_workers: int):
-            
-            logger.info(f"Indexing galaxies from: {image_dir}")
+    def index_images(self, s3_prefix: str, batch_size: int, num_workers: int):
 
-            image_paths = [
-                os.path.join(image_dir, f) 
-                for f in os.listdir(image_dir) if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp'))
-            ]
+        logger.info(f"Indexing galaxies from S3: {s3_prefix}")
 
-            if len(image_paths) == 0:
-                raise ValueError("No valid galaxy images found.")
-            
-            data = LoadData(image_paths, transform=self.feature_extractor.transform)
+        s3_keys = self.s3.list_files(s3_prefix)
 
-            dataloader = DataLoader(
-                data,
-                batch_size=batch_size,
-                num_workers=num_workers,
-                shuffle=False
-            )
+        if len(s3_keys) == 0:
+            raise ValueError("No valid galaxy images found in S3.")
 
-            # FIX 1: Corrected to plural 'extract_batch_features' to match processor.py
-            embeddings, paths = self.feature_extractor.extract_batch_features(dataloader)
+        local_paths = []
 
-            # storing the embeddings for further use
-            np.save("vector_db/embeddings.npy", embeddings)
-            with open("vector_db/filenames.json", "w") as f:
-                json.dump([os.path.basename(p) for p in paths], f)
+        logger.info("Downloading galaxies from S3 to cache...")
+        for key in s3_keys:
+            local_path = self.cache_dir / Path(key).name
+            if not local_path.exists():
+                self.s3.download_file(key, str(local_path))
+            local_paths.append(str(local_path))
 
-            # Ensure embeddings are C-contiguous (fixes some FAISS runtime errors)
-            embeddings = np.ascontiguousarray(embeddings.astype('float32'))
+        data = LoadData(local_paths, transform=self.feature_extractor.transform)
 
-            if not self.index.is_trained:
-                logger.info("Training IVF quantizer...")
-                # FAISS train/add arguments are often flagged by IDEs incorrectly; it's safe to ignore if type is float32
-                self.index.train(embeddings) # type: ignore
-                logger.info("IVF Training Complete")
+        dataloader = DataLoader(
+            data,
+            batch_size=batch_size,
+            num_workers=num_workers,
+            shuffle=False
+        )
 
-            start_id = len(self.metadata)
-            ids = np.arange(start_id, start_id + len(paths)).astype(np.int64)
+        embeddings, paths = self.feature_extractor.extract_batch_features(dataloader)
 
-            self.index.add_with_ids(embeddings, ids) # type: ignore
+        np.save("vector_db/embeddings.npy", embeddings)
+        with open("vector_db/filenames.json", "w") as f:
+            json.dump([Path(p).name for p in paths], f)
 
-            for i, path in zip(ids, paths):
-                # JSON keys must be strings; we'll use strings for consistency
-                self.metadata[str(i)] = {
-                    "path": path,
-                    "filename": os.path.basename(path),
-                    "indexed_at": datetime.now().isoformat()
-                }
-                
-            logger.info(f"Indexed {len(paths)} galaxies | Total: {self.index.ntotal}")
+        embeddings = np.ascontiguousarray(embeddings.astype('float32'))
+
+        if not self.index.is_trained:
+            logger.info("Training IVF quantizer...")
+            self.index.train(embeddings) # type: ignore
+            logger.info("IVF Training Complete")
+
+        start_id = len(self.metadata)
+        ids = np.arange(start_id, start_id + len(paths)).astype(np.int64)
+        self.index.add_with_ids(embeddings, ids) # type: ignore
+
+        for i, path in zip(ids, paths):
+            filename = Path(path).name
+            s3_key = f"{s3_prefix}/{filename}"
+
+            self.metadata[str(i)] = {
+                "s3_key": s3_key,
+                "filename": filename,
+                "indexed_at": datetime.now().isoformat()
+            }
+
+        logger.info(f"Indexed {len(paths)} galaxies | Total: {self.index.ntotal}")
+
 
     def search(self, query_image_path: str, k: int = 25):
         if self.index.ntotal == 0:
@@ -112,18 +121,19 @@ class Retriever:
             # FIX 3: Convert idx to string because JSON keys are stored as strings
             idx_str = str(idx)
             if idx_str in self.metadata:
-                path = self.metadata[idx_str]["path"]
-                filename = os.path.basename(path)
+                s3_key = self.metadata[idx_str]["s3_key"]
+                filename = self.metadata[idx_str]["filename"]
 
                 profile = self.catalog.get_profile(filename)
 
                 results.append({
-                    "filename": filename,
-                    "path": path,
-                    "similarity": float(score),
-                    "profile": profile,
-                    "cataloged": profile is not None
-                })
+                "filename": filename,
+                "s3_key": s3_key,
+                "similarity": float(score),
+                "profile": profile,
+                "cataloged": profile is not None
+            })
+
 
         filenames = [r["filename"] for r in results]
         neighborhood_stats = self.catalog.analyze_neighborhood(filenames)

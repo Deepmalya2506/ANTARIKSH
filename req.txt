@@ -5,3 +5,7 @@ numpy
 pillow
 tqdm
 scikit-learn
+pydantic
+uvicorn 
+python-multipart
+fastapi

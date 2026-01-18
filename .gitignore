@@ -1,8 +1,46 @@
+# Environments
 myenv/
+venv/
+
+
+# Python cache
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
 logs/
-vector_db/*.index
-vector_db/*.npy
-vector_db/*.json
-data/raw_data/
-data/query/
+*.log
+
+# Local cache
+cache/
+
+# Vector DB
+vector_db/
+*.index
+*.npy
+*.json
+
+# Data (now in S3)
+data/
+archive/
+raw_data/
+catalog/
+query/
+test/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Torch / FAISS temp
+*.pt
+*.pth

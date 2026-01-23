@@ -26,3 +26,7 @@ RAW_DATA_PREFIX = "raw_data"
 # Backend
 APP_NAME = "Antariksh Observatory API"
 APP_VERSION = "0.2.0"
+
+# for streaming the images
+RAW_IMAGE_DIR = BASE_DIR / "data" / "raw_data"
+CACHE_IMAGE_DIR = BASE_DIR / "cache" / "images"

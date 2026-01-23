@@ -114,10 +114,10 @@ def run_antariksh(
 if __name__ == "__main__":
 
     # BUILD ARCHIVE (from S3)
-    # run_antariksh(task="index")
+    run_antariksh(task="index")
 
     # SEARCH
-    run_antariksh(task="search", query_image="data/query/1072.jpg")
+    # run_antariksh(task="search", query_image="data/query/1072.jpg")
 
     # GLOBAL ANOMALIES
     # run_antariksh(task="outliers")

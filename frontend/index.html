@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANTARIKSH | Galaxy Intelligence Observatory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Aladin Lite v3 Resources (Stable & HTTPS compliant) -->
+  <link rel="stylesheet" href="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.css" />
+  <script src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js" charset="utf-8"></script>
+
+  <style>
+    :root {
+      --space-dark: #010409;
+      --neon-blue: #00f2ff;
+      --neon-purple: #bc13fe;
+    }
+    
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.1) transparent;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      background-color: var(--space-dark);
+      color: #f8fafc;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow: hidden;
+    }
+
+    #root {
+      height: 100%;
+      width: 100%;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+    
+    .text-glow {
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.15), 0 0 40px rgba(0, 242, 255, 0.1);
+    }
+
+    /* Enhanced Neon Hover Effect */
+    .neon-hover-blue {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .neon-hover-blue:hover {
+      border-color: #00f2ff !important;
+      box-shadow: 0 0 20px rgba(0, 242, 255, 0.6), inset 0 0 10px rgba(0, 242, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Refined Glass Navbar */
+    .glass-navbar {
+      background: rgba(255, 255, 255, 0.015);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    /* Animated Cosmic Mask Text - Bright Iridescent Gradient & High Visibility */
+    .animated-cosmic-text {
+      /* Bright, high-contrast iridescent space texture with a natural color gradient from cyan to magenta */
+      background: url('https://images.unsplash.com/photo-1462332420958-a05d1e002413?auto=format&fit=crop&w=2500&q=80');
+      background-size: 200% auto;
+      background-repeat: repeat-x;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      
+      /* Unidirectional linear motion: smooth panning across the star-field */
+      animation: cosmic-pan 45s linear infinite;
+      display: inline-block;
+      line-height: 1.1;
+
+      /* Multi-layered shadow to ensure legibility on both bright and dark backgrounds */
+      filter: drop-shadow(0 0 1px rgba(255,255,255,0.3)) 
+              drop-shadow(0 0 12px rgba(0, 242, 255, 0.15));
+      
+      /* Subtle text-stroke simulation for edge definition */
+      -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.05);
+    }
+
+    @keyframes cosmic-pan {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: -200% center;
+      }
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Aladin custom styles */
+    .aladin-container {
+      background-color: #010409 !important;
+    }
+    
+    .aladin-lite-container {
+      background: black !important;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "d3": "https://esm.sh/d3@^7.9.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

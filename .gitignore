@@ -44,3 +44,9 @@ Thumbs.db
 # Torch / FAISS temp
 *.pt
 *.pth
+
+
+# frontend
+node_modules/
+dist/
+.env

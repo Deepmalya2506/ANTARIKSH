@@ -110,6 +110,99 @@ const App: React.FC = () => {
   const [queryImage, setQueryImage] = useState<string | null>(null);
   const [searchK, setSearchK] = useState(24);
   const [sortBy, setSortBy] = useState<'SIMILARITY' | 'MORPHOLOGY' | 'RA'>('SIMILARITY');
+  const [isMusicPlaying, setIsMusicPlaying] = useState(true); // Default Audio: ON
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  // Softer, Bubble Pop Sound Effect
+  const playBubbleSound = () => {
+    try {
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      
+      osc.type = 'sine';
+      // Softer frequency sweep: 350Hz to 800Hz
+      osc.frequency.setValueAtTime(350, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.12);
+      
+      // Extremely soft gain
+      gain.gain.setValueAtTime(0.02, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.15);
+      
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+      
+      setTimeout(() => ctx.close(), 300);
+    } catch (e) {
+      console.debug("Celestial SFX inhibited:", e);
+    }
+  };
+
+  const handleInteraction = (fn?: () => void) => {
+    playBubbleSound();
+    
+    // Ensure audio starts on first click if it was blocked
+    if (audioRef.current && !isMusicPlaying) {
+      audioRef.current.play().then(() => setIsMusicPlaying(true)).catch(() => {});
+    }
+    
+    if (fn) fn();
+  };
+
+  // Music Loop and Volume Management
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.2; // 20% Volume
+
+    const handleTimeUpdate = () => {
+      // Loop at 15 seconds
+      if (audio.currentTime >= 14.8) {
+        // Subtle volume ramp down before reset to avoid "sudden death"
+        const remaining = 15 - audio.currentTime;
+        if (remaining > 0) {
+          audio.volume = Math.max(0, 0.2 * (remaining / 0.2));
+        }
+      } else if (audio.currentTime <= 0.5) {
+        // Subtle volume ramp up after reset
+        audio.volume = Math.min(0.2, 0.2 * (audio.currentTime / 0.5));
+      } else {
+        audio.volume = 0.2;
+      }
+
+      if (audio.currentTime >= 15) {
+        audio.currentTime = 0;
+      }
+    };
+
+    const startPlayback = () => {
+      audio.play()
+        .then(() => setIsMusicPlaying(true))
+        .catch(() => {
+          setIsMusicPlaying(false);
+          // Wait for global user gesture
+          const handleFirstGesture = () => {
+            audio.play().then(() => {
+              setIsMusicPlaying(true);
+              window.removeEventListener('click', handleFirstGesture);
+            });
+          };
+          window.addEventListener('click', handleFirstGesture);
+        });
+    };
+
+    audio.addEventListener('timeupdate', handleTimeUpdate);
+    startPlayback();
+
+    return () => {
+      audio.removeEventListener('timeupdate', handleTimeUpdate);
+    };
+  }, []);
 
   const sortedResults = useMemo(() => {
     const results = [...searchResults];
@@ -119,10 +212,24 @@ const App: React.FC = () => {
     return results;
   }, [searchResults, sortBy]);
 
+  const toggleMusic = () => {
+    if (!audioRef.current) return;
+    
+    if (isMusicPlaying) {
+      audioRef.current.pause();
+      setIsMusicPlaying(false);
+    } else {
+      audioRef.current.play()
+        .then(() => setIsMusicPlaying(true))
+        .catch(() => setIsMusicPlaying(false));
+    }
+  };
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    handleInteraction();
     const reader = new FileReader();
     reader.onload = (event) => setQueryImage(event.target?.result as string);
     reader.readAsDataURL(file);
@@ -140,7 +247,7 @@ const App: React.FC = () => {
       setActiveTab('GALLERY');
     } catch (err) {
       console.error("Critical extraction failure:", err);
-      alert("System Error: Celestial extraction failed completely. Please try a different frequency.");
+      alert("System Error: Celestial extraction failed completely.");
     } finally {
       setIsSearching(false);
     }
@@ -149,31 +256,58 @@ const App: React.FC = () => {
   return (
     <div className="relative h-screen w-screen overflow-hidden flex flex-col bg-[#010409]">
       <Starfield />
+      
+      {/* 
+        Persistent Ambient Loop 
+        SoundHelix Song 17 begins with a beautiful, beat-less atmospheric drone perfect for 15s looping.
+      */}
+      <audio 
+        ref={audioRef} 
+        preload="auto"
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3" 
+      />
 
       {view === 'LANDING' ? (
         <div className="flex-1 flex flex-col animate-in fade-in duration-1000">
-          {/* Glassmorphed Landing Navigation */}
           <nav className="relative z-20 w-full px-16 py-8 flex items-center justify-between glass-navbar">
-            <div className="flex items-center group cursor-pointer" onClick={() => setView('LANDING')}>
+            <div className="flex items-center group cursor-pointer" onClick={() => handleInteraction(() => setView('LANDING'))}>
               <span className="text-xl font-black tracking-[0.5em] text-white transition-colors hover:text-cyan-400 uppercase">Antariksh</span>
             </div>
 
             <div className="flex items-center gap-14 absolute left-1/2 -translate-x-1/2">
               {['Observatory', 'Dataset', 'Intelligence'].map(item => (
-                <button key={item} className="text-[9px] font-bold text-white hover:text-cyan-400 uppercase tracking-[0.6em] transition-all hover:scale-105">
+                <button 
+                  key={item} 
+                  onClick={() => handleInteraction()}
+                  className="text-[9px] font-bold text-white hover:text-cyan-400 uppercase tracking-[0.6em] transition-all hover:scale-105"
+                >
                   {item}
                 </button>
               ))}
             </div>
 
             <div className="flex items-center gap-6">
-              <button className="px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-widest text-white border border-white/20 hover:border-cyan-400 transition-all neon-hover-blue">
+              <button 
+                onClick={() => handleInteraction(toggleMusic)}
+                className={`flex items-center gap-3 px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-widest border transition-all neon-hover-blue ${isMusicPlaying ? 'border-cyan-400 text-cyan-400 shadow-[0_0_15px_rgba(0,242,255,0.3)]' : 'border-white/20 text-white'}`}
+              >
+                <div className="flex items-center gap-1">
+                   {[1, 2, 3].map(i => (
+                     <div key={i} className={`w-[2px] bg-current transition-all duration-300 ${isMusicPlaying ? 'animate-pulse' : 'h-1'}`} style={{ height: isMusicPlaying ? `${Math.random() * 8 + 4}px` : '4px' }}></div>
+                   ))}
+                </div>
+                <span>{isMusicPlaying ? 'Audio: On' : 'Audio: Off'}</span>
+              </button>
+
+              <button 
+                onClick={() => handleInteraction()}
+                className="px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-widest text-white border border-white/20 hover:border-cyan-400 transition-all neon-hover-blue"
+              >
                 Access
               </button>
             </div>
           </nav>
 
-          {/* Minimalist Hero Content */}
           <div className="flex-1 relative z-10 flex flex-col items-center justify-center text-center px-12 mb-20">
             <div className="mb-10">
               <span className="text-[9px] font-black text-white tracking-[1.5em] uppercase block opacity-80">
@@ -193,12 +327,13 @@ const App: React.FC = () => {
 
             <div className="flex gap-8">
               <button 
-                onClick={() => setView('OBSERVATORY')}
+                onClick={() => handleInteraction(() => setView('OBSERVATORY'))}
                 className="px-10 py-4 bg-white text-black rounded-full font-black text-[10px] uppercase tracking-[0.5em] transition-all active:scale-95 border-2 border-transparent neon-hover-blue"
               >
                 Start Probe
               </button>
               <button 
+                onClick={() => handleInteraction()}
                 className="px-10 py-4 bg-transparent border-2 border-white/20 text-white rounded-full font-black text-[10px] uppercase tracking-[0.5em] transition-all hover:bg-white/5 neon-hover-blue"
               >
                 Research
@@ -206,7 +341,6 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Minimal Global Metadata Footer */}
           <div className="absolute bottom-12 w-full px-16 flex justify-between items-center z-10">
             <div className="text-[9px] mono font-bold uppercase tracking-[0.5em] text-white opacity-60">LINK: Sloan Digital Sky Survey</div>
             <div className="text-[9px] mono font-bold uppercase tracking-[0.5em] text-white animate-pulse">SYSTEMS_ACTIVE</div>
@@ -215,10 +349,9 @@ const App: React.FC = () => {
         </div>
       ) : (
         <div className="flex-1 flex flex-col h-full w-full animate-in slide-in-from-right duration-700 z-10">
-          {/* Dashboard Header */}
           <header className="h-24 border-b border-white/5 bg-slate-950/40 backdrop-blur-3xl px-12 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-8">
-              <div className="flex items-center gap-5 cursor-pointer group" onClick={() => setView('LANDING')}>
+              <div className="flex items-center gap-5 cursor-pointer group" onClick={() => handleInteraction(() => setView('LANDING'))}>
                 <div className="flex flex-col">
                   <h2 className="font-black tracking-tighter text-3xl text-white">ANTARIKSH</h2>
                   <span className="text-[9px] font-black text-blue-500/80 uppercase tracking-[0.4em]">Observatory Control</span>
@@ -234,7 +367,7 @@ const App: React.FC = () => {
                 ].map(tab => (
                   <button 
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id as any)}
+                    onClick={() => handleInteraction(() => setActiveTab(tab.id as any))}
                     className={`relative py-2 text-[11px] font-black tracking-[0.4em] uppercase transition-all ${activeTab === tab.id ? 'text-blue-500/80' : 'text-white/20 hover:text-white'}`}
                   >
                     {tab.label}
@@ -245,6 +378,18 @@ const App: React.FC = () => {
             </div>
             
             <div className="flex items-center gap-8">
+              <button 
+                onClick={() => handleInteraction(toggleMusic)}
+                className={`flex items-center gap-3 px-4 py-2 rounded-xl text-[9px] font-bold uppercase tracking-widest border transition-all ${isMusicPlaying ? 'border-blue-500 text-blue-400 bg-blue-500/5 shadow-[0_0_10px_rgba(59,130,246,0.2)]' : 'border-white/5 text-slate-500 hover:text-white'}`}
+              >
+                <div className="flex items-center gap-1">
+                   {[1, 2, 3].map(i => (
+                     <div key={i} className={`w-[2px] bg-current transition-all duration-300 ${isMusicPlaying ? 'animate-pulse' : 'h-1'}`} style={{ height: isMusicPlaying ? `${Math.random() * 8 + 4}px` : '4px' }}></div>
+                   ))}
+                </div>
+                <span>{isMusicPlaying ? 'Audio: On' : 'Audio: Off'}</span>
+              </button>
+
               {isAutonomous && (
                 <div className="px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full flex items-center gap-3">
                    <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></div>
@@ -255,12 +400,11 @@ const App: React.FC = () => {
                  <div className="w-1.5 h-1.5 bg-emerald-900/60 rounded-full animate-pulse"></div>
                  <span className="text-[10px] mono text-emerald-900 font-bold uppercase tracking-widest">Sys_Ready</span>
               </div>
-              <button onClick={() => setView('LANDING')} className="text-[10px] font-black text-slate-500 hover:text-white uppercase tracking-[0.4em] transition-all">Return</button>
+              <button onClick={() => handleInteraction(() => setView('LANDING'))} className="text-[10px] font-black text-slate-500 hover:text-white uppercase tracking-[0.4em] transition-all">Return</button>
             </div>
           </header>
 
           <main className="flex-1 flex overflow-hidden">
-            {/* Sidebar Controls */}
             <aside className="w-[420px] border-r border-white/5 bg-slate-900/5 backdrop-blur-3xl p-12 flex flex-col gap-14 overflow-y-auto custom-scrollbar shrink-0">
               <div>
                 <h3 className="text-[11px] font-black text-slate-700 uppercase tracking-[0.5em] mb-10 flex items-center gap-4">
@@ -278,9 +422,6 @@ const App: React.FC = () => {
                       <span className="text-[10px] font-black uppercase tracking-[0.4em]">Celestial JPG/FITS</span>
                     </div>
                   )}
-                  <div className="absolute bottom-10 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                     <div className="px-8 py-2.5 bg-blue-900/80 text-[9px] font-black uppercase tracking-[0.4em] rounded-full border border-white/5 shadow-2xl">Upload</div>
-                  </div>
                 </label>
               </div>
 
@@ -292,22 +433,6 @@ const App: React.FC = () => {
                   </div>
                   <input type="range" min="5" max="50" value={searchK} onChange={(e) => setSearchK(parseInt(e.target.value))} className="w-full accent-blue-900 h-1 bg-white/5 rounded-full appearance-none cursor-pointer" />
                 </div>
-
-                <div className="glass rounded-[48px] p-10 space-y-10">
-                   <h4 className="text-[10px] font-black text-slate-700 uppercase tracking-[0.5em] mb-4">Pipeline Status</h4>
-                   <div className="space-y-8">
-                     {[
-                       { label: 'Normalization', active: isSearching },
-                       { label: 'Feature Extraction', active: isSearching },
-                       { label: 'Manifold Search', active: isSearching },
-                     ].map((step, i) => (
-                       <div key={i} className="flex justify-between items-center">
-                          <span className={`text-[10px] font-bold uppercase tracking-widest transition-all ${step.active ? 'text-blue-900 translate-x-1' : 'text-slate-800'}`}>{step.label}</span>
-                          <div className={`h-1 rounded-full transition-all duration-[2000ms] ${step.active ? 'w-24 bg-blue-900/40' : 'w-4 bg-slate-900/20'}`}></div>
-                       </div>
-                     ))}
-                   </div>
-                </div>
               </div>
 
               <div className="mt-auto border-t border-white/5 pt-10 text-[9px] mono text-slate-800 space-y-2 uppercase tracking-[0.3em] font-bold">
@@ -316,7 +441,6 @@ const App: React.FC = () => {
               </div>
             </aside>
 
-            {/* Dash Dynamic Content Area */}
             <div className="flex-1 overflow-y-auto p-16 custom-scrollbar">
               {isSearching ? (
                 <div className="h-full flex flex-col items-center justify-center gap-16">
@@ -327,10 +451,6 @@ const App: React.FC = () => {
                          <span className="text-[9px] font-black text-blue-900/60 animate-pulse tracking-[0.5em]">EXTRACTING</span>
                       </div>
                    </div>
-                   <div className="text-center space-y-4">
-                      <h3 className="text-4xl font-black text-white/80 uppercase tracking-tighter">Synchronizing Manifold</h3>
-                      <p className="text-[10px] text-slate-700 mono tracking-[0.6em] uppercase">Calculating latent vectors across catalogs...</p>
-                   </div>
                 </div>
               ) : searchResults.length > 0 ? (
                 <div className="max-w-[1700px] mx-auto animate-in fade-in duration-1000">
@@ -338,23 +458,10 @@ const App: React.FC = () => {
                      <div className="space-y-20">
                         <div className="flex items-center justify-between border-b border-white/5 pb-10">
                            <h3 className="text-3xl font-black text-white/90 uppercase tracking-tighter">Celestial Neighborhood</h3>
-                           <div className="flex gap-4">
-                              {['SIMILARITY', 'MORPHOLOGY', 'RA'].map(s => (
-                                <button 
-                                  key={s}
-                                  onClick={() => setSortBy(s as any)}
-                                  className={`px-6 py-2 rounded-xl text-[9px] font-black tracking-[0.2em] uppercase transition-all ${sortBy === s ? 'bg-blue-950/40 text-blue-400 border border-blue-900/20' : 'bg-white/5 text-slate-700 hover:text-white/40'}`}
-                                >
-                                  {s}
-                                </button>
-                              ))}
-                           </div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-10 pb-20">
                            {sortedResults.map((res, i) => (
-                             <div key={res.filename + i} className="animate-in fade-in slide-in-from-bottom-8 duration-1000 fill-mode-both" style={{ animationDelay: `${i * 40}ms` }}>
-                                <GalaxyCard result={res} />
-                             </div>
+                             <GalaxyCard key={res.filename + i} result={res} onClick={() => handleInteraction()} />
                            ))}
                         </div>
                      </div>
@@ -369,20 +476,14 @@ const App: React.FC = () => {
                          <svg className="w-32 h-32 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 012.5 2.5V14a2 2 0 002 2h1.065"></path></svg>
                       </div>
                    </div>
-                   <div className="space-y-4">
-                      <h3 className="text-5xl font-black text-white uppercase tracking-tighter">Observatory Dormant</h3>
-                      <p className="text-[10px] text-slate-800 font-black tracking-[0.8em] uppercase">Initialize probe via signal upload.</p>
-                   </div>
                 </div>
               )}
             </div>
           </main>
 
-          {/* Cockpit Status Bar */}
           <footer className="h-16 border-t border-white/5 bg-slate-950/60 backdrop-blur-3xl px-12 flex items-center justify-between text-[9px] mono text-slate-800 font-bold uppercase shrink-0">
              <div className="flex gap-16 items-center">
                 <span className="flex items-center gap-3"><div className="w-1.5 h-1.5 bg-blue-900/40 rounded-full"></div> ENGINE_STABLE</span>
-                <span className="text-slate-900 tracking-[0.5em] hidden xl:block">SYSTEM_MANIFOLD_CALIBRATED</span>
              </div>
              <div className="flex gap-16 items-center">
                 <span className="text-blue-950 tracking-[0.5em] font-black">ANTARIKSH_OBS_CORE</span>

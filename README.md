@@ -1,7 +1,8 @@
 
-# 🌌 ANTARIKSH
+![ANTARIKSH Cover](assets/LandingPage.png)
 
-## *Deep Neural Manifold Mapping for Galactic Structures*
+#  A N T A R I K S H 
+### *Deep Neural Manifold Mapping for Galactic Structures*
 
 > *Mapping galactic morphology through high-dimensional vision, similarity search, and sky-projection.*
 
@@ -47,6 +48,11 @@ Offline Universe Construction  →  Online Retrieval Engine  →  Analysis & Map
 
 ##  Workflow Architecture
 
+## 🌐 System Pipeline
+
+![ANTARIKSH Pipeline](assets/Pipeline.png)
+
+
 ### 🔹 1. Offline Processing & Indexing
 
 This phase constructs the galactic manifold.
@@ -71,6 +77,9 @@ This builds the **latent universe.**
 
 ### 🔹 2. Image Retrieval Phase (Online)
 
+![ANTARIKSH Pipeline](assets/retrievedImages.png)
+
+
 Triggered when a user uploads a galaxy.
 
 * Image received by FastAPI
@@ -94,6 +103,9 @@ This is the **manifold navigation stage.**
 
 ### 🔹 3. Analysis & Mapping Phase
 
+![ANTARIKSH Pipeline](assets/analysis.png)
+
+
 Transforms retrieval into astronomy.
 
 * Neighborhood statistics computed
@@ -111,9 +123,14 @@ This is where **vision meets astrophysics.**
 
 ---
 
+
+![ANTARIKSH Pipeline](assets/aladin_projection.png)
+
 ##  Scientific Data Sources
 
 ANTARIKSH integrates:
+
+
 
 * **Galaxy Zoo 2**
 
@@ -128,6 +145,36 @@ Used for:
 * Neighborhood coherence
 * Sky projection
 * Physical interpretation
+
+---
+Here is a table summarizing the statistics for **Smooth Galaxies** and **Spiral Galaxies** based on the antariksh_catalog:
+
+| Statistic               | Smooth Galaxies          | Spiral Galaxies          |
+|-------------------------|--------------------------|--------------------------|
+| **Count**               | 4,558                   | 6,641                   |
+| **Mean (Total Votes)**  | 144.06                  | 211.48                  |
+| **Std (Total Votes)**   | 16.75                   | 73.49                   |
+| **Min (Total Votes)**   | 64                      | 91                      |
+| **25% (Total Votes)**   | 133                     | 151                     |
+| **50% (Total Votes)**   | 142                     | 187                     |
+| **75% (Total Votes)**   | 153                     | 261                     |
+| **Max (Total Votes)**   | 265                     | 539                     |
+| **Mean (Classifications)** | 44.28               | 42.09                   |
+| **Std (Classifications)**  | 4.31                | 6.24                    |
+| **Min (Classifications)**  | 23                  | 23                      |
+| **25% (Classifications)**  | 42                  | 38                      |
+| **50% (Classifications)**  | 44                  | 42                      |
+| **75% (Classifications)**  | 46                  | 46                      |
+| **Max (Classifications)**  | 66                  | 72                      |
+
+### Observations:
+1. **Total Votes**:
+   - Spiral galaxies have a higher mean (211.48) and a wider range (91–539) of total votes compared to smooth galaxies (mean: 144.06, range: 64–265).
+   - This suggests that spiral galaxies may have more variability in the number of votes they receive.
+
+2. **Total Classifications**:
+   - Smooth galaxies have a slightly higher mean number of classifications (44.28) compared to spiral galaxies (42.09).
+   - However, the range of classifications is similar for both types, with smooth galaxies having a slightly higher maximum (66 vs. 72).
 
 ---
 

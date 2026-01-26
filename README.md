@@ -77,7 +77,7 @@ This builds the **latent universe.**
 
 ### 🔹 2. Image Retrieval Phase (Online)
 
-![ANTARIKSH Pipeline](assets/retrievedImages.png)
+![ANTARIKSH RetrievedImages](assets/retrievedimages.png)
 
 
 Triggered when a user uploads a galaxy.

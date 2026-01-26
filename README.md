@@ -1,8 +1,7 @@
----
 
 # 🌌 ANTARIKSH
 
-### *Deep Neural Manifold Mapping for Galactic Structures*
+## *Deep Neural Manifold Mapping for Galactic Structures*
 
 > *Mapping galactic morphology through high-dimensional vision, similarity search, and sky-projection.*
 
@@ -11,17 +10,17 @@ Instead of classifying galaxies into rigid labels, ANTARIKSH learns a **visual m
 
 It blends:
 
-* 🧠 Vision Transformers
-* 🔍 FAISS vector search
-* 🌠 Galaxy Zoo science catalogs
-* 🗺️ Aladin Lite sky mapping
-* ☁️ AWS S3 + EC2 deployment
+*  Vision Transformers
+*  FAISS vector search
+*  Galaxy Zoo science catalogs
+*  Aladin Lite sky mapping
+*  AWS S3 + EC2 deployment
 
 into one unified observatory pipeline.
 
 ---
 
-## ✨ What ANTARIKSH Does
+##  What ANTARIKSH Does
 
 * Upload a galaxy image
 * Extract deep visual embeddings using a Vision Transformer
@@ -36,7 +35,7 @@ It is a **galaxy similarity engine + morphology analyzer + sky mapper.**
 
 ---
 
-## 🧭 System Overview
+##  System Overview
 
 ANTARIKSH operates in **three major scientific phases**:
 
@@ -46,7 +45,7 @@ Offline Universe Construction  →  Online Retrieval Engine  →  Analysis & Map
 
 ---
 
-## ⚙️ Workflow Architecture
+##  Workflow Architecture
 
 ### 🔹 1. Offline Processing & Indexing
 
@@ -112,7 +111,7 @@ This is where **vision meets astrophysics.**
 
 ---
 
-## 🧪 Scientific Data Sources
+##  Scientific Data Sources
 
 ANTARIKSH integrates:
 
@@ -132,7 +131,7 @@ Used for:
 
 ---
 
-## ☁️ Cloud & Deployment
+##  Cloud & Deployment
 
 ### AWS Infrastructure
 
@@ -163,7 +162,7 @@ This design allows:
 
 ---
 
-## 🖥️ User Experience Flow
+##  User Experience Flow
 
 1. Open ANTARIKSH Observatory
 2. Upload a galaxy image
@@ -179,7 +178,7 @@ From pixels → to vectors → to galaxies → to the sky.
 
 ---
 
-## 🏆 Genuine Achievements
+##   Achievements
 
 * Built a **working CBIR engine** for galaxy morphology
 * Integrated **Vision Transformers with FAISS at scale**
@@ -195,7 +194,7 @@ No hype. Just real systems, real data, real pipelines.
 
 ---
 
-## 🧬 About Class Imbalance
+##  About Class Imbalance
 
 Galaxy Zoo classes are imbalanced.
 
@@ -221,7 +220,7 @@ In fact, this enables:
 
 ---
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```
 ANTARIKSH/
@@ -242,7 +241,7 @@ ANTARIKSH/
 
 ---
 
-## 🏷️ Releases & Evolution
+##  Releases & Evolution
 
 ANTARIKSH follows an experimental research-build cycle.
 
@@ -266,7 +265,7 @@ Branches track:
 
 ---
 
-## 🌠 Vision
+##  Vision
 
 ANTARIKSH is a foundation.
 

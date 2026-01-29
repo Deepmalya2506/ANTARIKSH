@@ -1,8 +1,8 @@
-from src.processor import FeatureExtractor
-from src.retrieval import Retriever
-from src.galaxy_catalog import GalaxyCatalog
-from src.cloud.s3_manager import S3Manager
-from backend.config import FAISS_INDEX_PATH, FAISS_META_PATH, S3_BUCKET
+from backend.src.processor import FeatureExtractor
+from backend.src.retrieval import Retriever
+from backend.src.galaxy_catalog import GalaxyCatalog
+from backend.src.cloud.s3_manager import S3Manager
+from backend.app.config import FAISS_INDEX_PATH, FAISS_META_PATH, S3_BUCKET, AWS_REGION
 
 
 class AntarikshState:
@@ -25,7 +25,7 @@ class AntarikshState:
         self.catalog = GalaxyCatalog()
 
         # S3 bridge
-        self.s3 = S3Manager(bucket_name=S3_BUCKET)
+        self.s3 = S3Manager(bucket=S3_BUCKET, region=AWS_REGION) #type:ignore
 
         # FAISS universe
         self.retriever = Retriever(

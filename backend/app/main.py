@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from backend.api import router
-from backend.state import antariksh_state
-from backend.config import APP_NAME, APP_VERSION
+from backend.app.api import router
+from backend.app.state import antariksh_state
+from backend.app.config import APP_NAME, APP_VERSION
 from fastapi.middleware.cors import CORSMiddleware
 
 

@@ -5,10 +5,10 @@ import numpy as np
 from torch.utils.data import DataLoader
 from typing import List, Tuple, Optional
 from datetime import datetime
-from utils.logger import logger
-from src.processor import FeatureExtractor, LoadData
-from src.galaxy_catalog import GalaxyCatalog
-from src.cloud.s3_manager import S3Manager
+from backend.utils.logger import logger
+from backend.src.processor import FeatureExtractor, LoadData
+from backend.src.galaxy_catalog import GalaxyCatalog
+from backend.src.cloud.s3_manager import S3Manager
 from pathlib import Path
 
 
@@ -23,7 +23,7 @@ class Retriever:
         self.feature_extractor = feature_extractor or FeatureExtractor()
         self.catalog = GalaxyCatalog()
         self.feature_dim = self.feature_extractor.feature_dim
-        self.s3 = S3Manager(bucket_name="antariksh-galaxies-standard")
+        self.s3 = S3Manager(bucket="antariksh-galaxies-standard", region="ap-south-1")
         self.cache_dir = Path("cache/s3_images")
 
         self.n_regions = n_regions
@@ -63,7 +63,7 @@ class Retriever:
         for key in s3_keys:
             local_path = self.cache_dir / Path(key).name
             if not local_path.exists():
-                self.s3.download_file(key, str(local_path))
+                self.s3.download(key, local_path)
             local_paths.append(str(local_path))
 
         data = LoadData(local_paths, transform=self.feature_extractor.transform)
@@ -105,7 +105,7 @@ class Retriever:
         logger.info(f"Indexed {len(paths)} galaxies | Total: {self.index.ntotal}")
 
 
-    def search(self, query_image_path: str, k: int = 25):
+    def search(self, query_image_path: str, k: int = 10):
         if self.index.ntotal == 0:
             raise RuntimeError("Index empty. Run indexing first.")
         

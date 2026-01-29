@@ -1,9 +1,9 @@
 import os
 import math
-from src.processor import FeatureExtractor
-from src.outlier_engine import GalaxyOutlierEngine
-from src.retrieval import Retriever
-from utils.logger import logger
+from backend.src.processor import FeatureExtractor
+from backend.src.outlier_engine import GalaxyOutlierEngine
+from backend.src.retrieval import Retriever
+from backend.utils.logger import logger
 
 
 def calculate_optimal_regions(num_images: int) -> int:

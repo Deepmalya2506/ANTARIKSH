@@ -1,7 +1,7 @@
 import uuid
 from pathlib import Path
-from backend.state import antariksh_state
-from backend.config import CACHE_UPLOADS_DIR
+from backend.app.state import antariksh_state
+from backend.app.config import CACHE_UPLOADS_DIR
 
 
 def save_upload(file_bytes: bytes, filename: str) -> Path:

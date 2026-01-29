@@ -2,7 +2,7 @@ from torch.utils.data import Dataset
 from typing import List, Optional
 from pathlib import Path
 from PIL import Image
-from utils.logger import logger
+from backend.utils.logger import logger
 import torch
 from torchvision.models import vit_b_16, ViT_B_16_Weights
 import torch.nn as nn

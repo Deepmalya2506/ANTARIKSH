@@ -3,7 +3,6 @@ __pycache__/
 *.pyo
 *.pyd
 
-.env
 .git
 .gitignore
 .vscode/
@@ -11,9 +10,10 @@ __pycache__/
 myenv/
 
 cache/
-data/
+data/query
+data/raw_data
+data/test
 logs/
-vector_db/
 
 frontend/node_modules
 assets/

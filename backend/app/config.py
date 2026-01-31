@@ -1,10 +1,12 @@
 from pathlib import Path
 import os
+from dotenv import load_dotenv
 
 # =========================
 # PROJECT ROOT
 # =========================
 BASE_DIR = Path(__file__).resolve().parents[2]  # ANTARIKSH/
+load_dotenv(BASE_DIR/".env")
 
 # =========================
 # CACHE

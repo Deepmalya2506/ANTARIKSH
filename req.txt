@@ -11,3 +11,5 @@ python-multipart
 fastapi
 pandas
 openpyxl
+python-dotenv
+boto3

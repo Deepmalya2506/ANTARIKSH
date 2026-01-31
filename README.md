@@ -267,24 +267,68 @@ In fact, this enables:
 
 ---
 
-##  Project Structure
+# File Tree: Antariksh
 
 ```
-ANTARIKSH/
-│
-├── backend/        → FastAPI routes & orchestration
-├── src/
-│   ├── retrieval.py
-│   ├── processor.py
-│   ├── galaxy_catalog.py
-│   └── cloud/s3_manager.py
-│
-├── vector_db/      → FAISS + embeddings
-├── cache/          → uploads & S3 mirrors
-├── frontend/       → React Observatory UI
-├── data/           → Galaxy Zoo catalogs
-└── logs/
+├── 📁 assets
+│   ├── 🖼️ LandingPage.png
+│   ├── 🖼️ Pipeline.png
+│   ├── 🖼️ aladin_projection.png
+│   ├── 🖼️ analysis.png
+│   └── 🖼️ retrievedimages.png
+├── 📁 backend
+│   ├── 📁 app
+│   │   ├── 🐍 api.py
+│   │   ├── 🐍 config.py
+│   │   ├── 🐍 main.py
+│   │   ├── 🐍 schemas.py
+│   │   ├── 🐍 services.py
+│   │   ├── 🐍 state.py
+│   │   └── 🐍 vector_space.py
+│   ├── 📁 src
+│   │   ├── 📁 cloud
+│   │   │   ├── 🐍 __init__.py
+│   │   │   └── 🐍 s3_manager.py
+│   │   ├── 🐍 __init__.py
+│   │   ├── 🐍 galaxy_catalog.py
+│   │   ├── 🐍 orchestrator.py
+│   │   ├── 🐍 outlier_engine.py
+│   │   ├── 🐍 processor.py
+│   │   └── 🐍 retrieval.py
+│   └── 📁 utils
+│       ├── 🐍 __int__.py
+│       ├── 📄 catalog_builder.ipynb
+│       └── 🐍 logger.py
+├── 📁 frontend
+│   ├── 📁 components
+│   │   ├── 📄 AladinSkyView.tsx
+│   │   ├── 📄 GalaxyCard.tsx
+│   │   ├── 📄 IntelligencePanel.tsx
+│   │   └── 📄 SkyView.tsx
+│   ├── 📁 services
+│   │   └── 📄 apiService.ts
+│   ├── 📄 App.tsx
+│   ├── 📄 constants.tsx
+│   ├── 🌐 index.html
+│   ├── 📄 index.tsx
+│   ├── 📄 types.ts
+│   └── 📄 vite.config.ts
+├── 📁 src
+│   └── 📁 cloud
+├── 📁 utils
+├── ⚙️ .dockerignore
+├── ⚙️ .gitignore
+├── 🐳 Dockerfile
+├── 📝 README.md
+├── 🐍 app.py
+├── 📄 geminiService.ts
+├── ⚙️ pyproject.toml
+├── 📄 req.txt
+└── 📄 uv.lock
 ```
+
+---
+
 
 ---
 
